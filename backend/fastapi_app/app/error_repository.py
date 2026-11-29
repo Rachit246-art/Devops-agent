@@ -2,6 +2,9 @@
 
 
 
+
+# The repository layer handles database operations.
+
 from sqlalchemy.orm import Session
 
 from app.models import ErrorLog
@@ -43,3 +46,18 @@ def update_error_solution(db: Session, error_id: int, solution: str):
     except Exception:
         db.rollback()
         raise
+
+
+def get_ci_incident(db: Session, source: str, run_id: str):
+
+    return db.query(ErrorLog).filter(
+        ErrorLog.source == source,
+        ErrorLog.run_id == run_id
+    ).first()
+
+
+def get_error_by_id(db: Session, error_id: int):
+
+    return db.query(ErrorLog).filter(
+        ErrorLog.id == error_id
+    ).first()

@@ -40,3 +40,11 @@ def home():
     return {
         "message": "Autonomous DevOps Agent API is running"
     }
+
+# Health check endpoint
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "service": "Autonomous DevOps Agent"
+    }
